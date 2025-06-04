@@ -14,7 +14,7 @@ MySQL: 8+,程序默认接受部署在本地的3360端口,账号密码为root和1
 ```yml
 spring:
   datasource:  
-	url: jdbc:mysql://localhost:3306/customai?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true  
+    url: jdbc:mysql://localhost:3306/customai?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true  
     username: root  
     password: 123456789
 ```
@@ -29,8 +29,8 @@ customai:
 ```yml
 customai:  
   kb:
-	ollama-model-embed: bge-m3  
-	ollama-url: http://localhost:11434
+    ollama-model-embed: bge-m3  
+    ollama-url: http://localhost:11434
 ```
 KEYS:根据配置项:
 ```yml
@@ -38,11 +38,11 @@ langchain4j:
   community:  
     dashscope:
       streaming-chat-model:  
-	    api-key: ${DASHSCOPE_KEY}  
-	    model-name: qwen-turbo
-	open-ai:  
-	  chat-model:  
-	    api-key: ${DEEPSEEK_KEY}
+        api-key: ${DASHSCOPE_KEY}  
+        model-name: qwen-turbo
+    open-ai:  
+        chat-model:  
+        api-key: ${DEEPSEEK_KEY}
 jwt:  
   secret: ${DASHSCOPE_KEY}+"$"+${DEEPSEEK_KEY}
 ```
