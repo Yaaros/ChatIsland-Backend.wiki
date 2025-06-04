@@ -1,8 +1,8 @@
 # 先决条件
 运行本程序，你至少需要:
-1. [Maven]: 3.6+
-2. [JDK]: 21,可能的话,尽量不要使用Oracle JDK
-3. [Redis]: 7.2+,程序默认接受部署在本地的6379端口,可以在源码中的application.yml修改配置项:
+Maven: 3.6+
+JDK: 21,可能的话,尽量不要使用Oracle JDK
+Redis: 7.2+,程序默认接受部署在本地的6379端口,可以在源码中的application.yml修改配置项:
 ```yml
 spring:
   data:
@@ -10,7 +10,7 @@ spring:
       host: localhost
       port: 6379
 ```
-4. [MySQL]: 8+,程序默认接受部署在本地的3360端口,账号密码为root和123456,若需要修改这些信息可以在源码中的application.yml修改配置项:
+MySQL: 8+,程序默认接受部署在本地的3360端口,账号密码为root和123456,若需要修改这些信息可以在源码中的application.yml修改配置项:
 ```yml
 spring:
   datasource:  
@@ -18,21 +18,21 @@ spring:
     username: root  
     password: 123456789
 ```
-5. [Chroma]: 最新即可,这个向量数据库是通过pip下载的，配置好环境变量后即可使用客户端-服务端模式运行之。程序默认接受部署在本地的8111端口，且第一次调用时如果chroma里面没有java-rag集合，则当次调用失败，改为创建该集合，使用时多加注意。若需要更改端口可以在源码中的application.yml修改配置项:
+Chroma: 最新即可,这个向量数据库是通过pip下载的，配置好环境变量后即可使用客户端-服务端模式运行之。程序默认接受部署在本地的8111端口，且第一次调用时如果chroma里面没有java-rag集合，则当次调用失败，改为创建该集合，使用时多加注意。若需要更改端口可以在源码中的application.yml修改配置项:
 ```yml
 customai:  
   kb:  
     chroma-collection: java-rag  
     chroma-url: http://localhost:8111
 ```
-6. [Ollama]: 最新即可,在其中下载bge-m3模型用于中英文文本数据向量化，你也可以使用别的向量化模型，修改ollama-model-embed键对应的值即可。程序默认接受部署在本地的11434端口，若需要更改端口可以在源码中的application.yml修改配置项:
+ Ollama: 最新即可,在其中下载bge-m3模型用于中英文文本数据向量化，你也可以使用别的向量化模型，修改ollama-model-embed键对应的值即可。程序默认接受部署在本地的11434端口，若需要更改端口可以在源码中的application.yml修改配置项:
 ```yml
 customai:  
   kb:
 	ollama-model-embed: bge-m3  
 	ollama-url: http://localhost:11434
 ```
-7. [KEYS]:根据配置项:
+KEYS:根据配置项:
 ```yml
 langchain4j:  
   community:  
@@ -47,7 +47,7 @@ jwt:
   secret: ${DASHSCOPE_KEY}+"$"+${DEEPSEEK_KEY}
 ```
 你需要在系统环境变量里添加你的DASHSCOPE_KEY和DEEPSEEK_KEY
-8. [Recommend]:
+Recommend:
 原文中的VIP-KEY校验是使用10个美元符号作为密钥的，建议改到环境变量中
 ```yml
 vip:  
