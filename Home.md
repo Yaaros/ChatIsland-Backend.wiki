@@ -16,7 +16,7 @@ spring:
   datasource:  
     url: jdbc:mysql://localhost:3306/customai?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true  
     username: root  
-    password: 123456789
+    password: 123456https://github.com/Yaaros/ChatIsland-Backend/wiki/_new
 ```
 Chroma: 最新即可,这个向量数据库是通过pip下载的，配置好环境变量后即可使用客户端-服务端模式运行之。程序默认接受部署在本地的8111端口，且第一次调用时如果chroma里面没有java-rag集合，则当次调用失败，改为创建该集合，使用时多加注意。若需要更改端口可以在源码中的application.yml修改配置项:
 ```yml
